@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ImportaFácil — Marketplace de Importados</title>
+  <meta name="description" content="Marketplace moderno de produtos importados com qualidade garantida, painel do vendedor e painel administrativo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#loja" aria-label="Início ImportaFácil">
+        <span class="brand-mark">IF</span>
+        <span>
+          <strong>ImportaFácil</strong>
+          <small>qualidade garantida</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Buscar importados, acessórios, tech..." autocomplete="off" />
+        <button id="clearSearchBtn" title="Limpar busca">×</button>
+      </div>
+
+      <nav class="top-actions">
+        <button class="ghost-btn" data-scroll="ofertas">Ofertas</button>
+        <button class="ghost-btn" data-scroll="garantia">Garantia</button>
+        <button id="openLoginBtn" class="primary-btn">Entrar</button>
+        <button id="openDashboardBtn" class="primary-btn hidden">Painel</button>
+        <button id="logoutBtn" class="ghost-btn hidden">Sair</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="storeView" class="store-view">
+        <section class="hero-section">
+          <div class="hero-copy">
+            <span class="eyebrow">Produtos importados • vendedores verificados</span>
+            <h1>Importados com cara premium, preço leve e qualidade garantida.</h1>
+            <p>Marketplace multi-vendedor com vitrine moderna, busca rápida, selos de confiança e painéis separados para admin e vendedores.</p>
+            <div class="hero-actions">
+              <button class="primary-btn big" data-scroll="productsGrid">Ver produtos</button>
+              <button class="soft-btn big" data-scroll="sellerPitch">Quero vender</button>
+            </div>
+            <div class="trust-row">
+              <span>✓ Garantia de qualidade</span>
+              <span>✓ Vendedores aprovados</span>
+              <span>✓ Visual pronto para Vercel</span>
+            </div>
+          </div>
+          <div class="hero-card" aria-label="Produto em destaque">
+            <span class="floating-badge">Mais vendido</span>
+            <div class="product-mockup">
+              <div class="mockup-orbit one"></div>
+              <div class="mockup-orbit two"></div>
+              <span>⌚</span>
+            </div>
+            <h2>Smartwatch Pro Importado</h2>
+            <p>Produto testado, vendedor verificado e garantia de qualidade.</p>
+            <div class="price-line">
+              <strong>R$ 189,90</strong>
+              <small>em até 12x</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="garantia" class="benefits-grid">
+          <article>
+            <span>🛡️</span>
+            <h3>Qualidade garantida</h3>
+            <p>Produtos com selo visual para passar confiança desde a primeira tela.</p>
+          </article>
+          <article>
+            <span>🌎</span>
+            <h3>Importados selecionados</h3>
+            <p>Layout preparado para destacar produtos internacionais e achadinhos.</p>
+          </article>
+          <article>
+            <span>🏪</span>
+            <h3>Multi-vendedor</h3>
+            <p>Cada vendedor gerencia somente os próprios produtos.</p>
+          </article>
+          <article>
+            <span>👑</span>
+            <h3>Admin completo</h3>
+            <p>Admin gerencia todos os produtos e também cadastra vendedores.</p>
+          </article>
+        </section>
+
+        <section class="section-head" id="ofertas">
+          <div>
+            <span class="eyebrow">vitrine principal</span>
+            <h2>Ofertas em destaque</h2>
+          </div>
+          <div class="filter-pills" id="categoryFilters"></div>
+        </section>
+
+        <section id="productsGrid" class="products-grid" aria-live="polite"></section>
+        <div id="emptyState" class="empty-state hidden">Nenhum produto encontrado com esse filtro.</div>
+
+        <section id="sellerPitch" class="seller-pitch">
+          <div>
+            <span class="eyebrow">área do vendedor</span>
+            <h2>Vários vendedores na mesma plataforma, igual marketplace.</h2>
+            <p>O vendedor entra no painel e só consegue criar, editar ou excluir produtos dele. O admin tem visão geral e controla tudo.</p>
+          </div>
+          <button class="primary-btn big" id="openSellerLoginBtn">Entrar como vendedor</button>
+        </section>
+      </section>
+
+      <section id="dashboardView" class="dashboard-view hidden">
+        <div class="dashboard-head">
+          <div>
+            <span class="eyebrow" id="dashboardRoleLabel">painel</span>
+            <h1 id="dashboardTitle">Painel</h1>
+            <p id="dashboardSubtitle">Gerencie produtos e vendedores.</p>
+          </div>
+          <button class="soft-btn" id="backToStoreBtn">Voltar para loja</button>
+        </div>
+
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="productsPanel">Produtos</button>
+          <button class="tab-btn admin-only" data-tab="sellersPanel">Vendedores</button>
+          <button class="tab-btn admin-only" data-tab="settingsPanel">Configurações</button>
+        </div>
+
+        <section id="productsPanel" class="panel active">
+          <div class="panel-grid">
+            <form id="productForm" class="card-form">
+              <h2 id="productFormTitle">Adicionar produto</h2>
+              <input type="hidden" id="productId" />
+              <label>Nome do produto
+                <input id="productName" required placeholder="Ex: Fone Bluetooth Air Pro" />
+              </label>
+              <label>Preço
+                <input id="productPrice" type="number" min="1" step="0.01" required placeholder="129.90" />
+              </label>
+              <label>Preço antigo / comparação
+                <input id="productOldPrice" type="number" min="1" step="0.01" placeholder="199.90" />
+              </label>
+              <label>Categoria
+                <select id="productCategory" required></select>
+              </label>
+              <label class="admin-product-owner admin-only">Vendedor dono
+                <select id="productSeller"></select>
+              </label>
+              <label>Emoji / imagem rápida
+                <input id="productEmoji" maxlength="4" placeholder="🎧" />
+              </label>
+              <label>Descrição curta
+                <textarea id="productDescription" rows="3" required placeholder="Descrição que aparece no card do produto"></textarea>
+              </label>
+              <div class="form-row">
+                <label>Garantia
+                  <select id="productGuarantee">
+                    <option value="Garantia de qualidade">Garantia de qualidade</option>
+                    <option value="Produto testado">Produto testado</option>
+                    <option value="Vendedor verificado">Vendedor verificado</option>
+                    <option value="Importado original">Importado original</option>
+                  </select>
+                </label>
+                <label>Status
+                  <select id="productStatus">
+                    <option value="active">Ativo</option>
+                    <option value="paused">Pausado</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">Salvar produto</button>
+                <button class="soft-btn" type="button" id="resetProductFormBtn">Limpar</button>
+              </div>
+            </form>
+
+            <div class="table-card">
+              <div class="table-head">
+                <div>
+                  <h2>Produtos cadastrados</h2>
+                  <p id="productsCountLabel">0 produtos</p>
+                </div>
+                <input id="dashboardProductSearch" placeholder="Filtrar no painel..." />
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Produto</th>
+                      <th>Preço</th>
+                      <th>Vendedor</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardProductsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sellersPanel" class="panel">
+          <div class="panel-grid sellers-layout">
+            <form id="sellerForm" class="card-form">
+              <h2 id="sellerFormTitle">Cadastrar vendedor</h2>
+              <input type="hidden" id="sellerId" />
+              <label>Nome da loja
+                <input id="sellerName" required placeholder="Ex: Tech Prime Imports" />
+              </label>
+              <label>E-mail de login
+                <input id="sellerEmail" type="email" required placeholder="vendedor@email.com" />
+              </label>
+              <label>Senha
+                <input id="sellerPassword" minlength="4" placeholder="Senha do vendedor" />
+                <small>Ao editar, deixe vazio para manter a senha atual.</small>
+              </label>
+              <label>Categoria principal
+                <select id="sellerCategory"></select>
+              </label>
+              <label>Status do vendedor
+                <select id="sellerStatus">
+                  <option value="active">Ativo</option>
+                  <option value="paused">Pausado</option>
+                </select>
+              </label>
+              <label>Observação
+                <textarea id="sellerNote" rows="3" placeholder="Ex: vendedor aprovado, foco em eletrônicos"></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="primary-btn" type="submit">Salvar vendedor</button>
+                <button class="soft-btn" type="button" id="resetSellerFormBtn">Limpar</button>
+              </div>
+            </form>
+
+            <div class="table-card">
+              <div class="table-head">
+                <div>
+                  <h2>Vendedores</h2>
+                  <p id="sellersCountLabel">0 vendedores</p>
+                </div>
+                <input id="dashboardSellerSearch" placeholder="Buscar vendedor..." />
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Loja</th>
+                      <th>E-mail</th>
+                      <th>Produtos</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardSellersTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="settingsPanel" class="panel">
+          <div class="settings-grid">
+            <article class="metric-card">
+              <span>Total de produtos</span>
+              <strong id="metricProducts">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Vendedores ativos</span>
+              <strong id="metricActiveSellers">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Produtos ativos</span>
+              <strong id="metricActiveProducts">0</strong>
+            </article>
+            <article class="metric-card warning-card">
+              <span>Modo atual</span>
+              <strong>Demo</strong>
+              <p>Os dados ficam no navegador. Para produção real, conecte um banco.</p>
+            </article>
+          </div>
+          <div class="danger-zone">
+            <h2>Reiniciar dados da demo</h2>
+            <p>Isso apaga alterações feitas neste navegador e volta aos produtos/vendedores iniciais.</p>
+            <button class="danger-btn" id="resetDemoDataBtn">Restaurar dados iniciais</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-backdrop" id="closeLoginBackdrop"></div>
+    <form id="loginForm" class="modal-card">
+      <button type="button" class="modal-close" id="closeLoginBtn">×</button>
+      <span class="eyebrow">acesso</span>
+      <h2 id="loginTitle">Entrar na plataforma</h2>
+      <p>Use uma conta demo para testar admin e vendedores.</p>
+      <label>E-mail
+        <input id="loginEmail" type="email" required value="admin@importafacil.com" />
+      </label>
+      <label>Senha
+        <input id="loginPassword" type="password" required value="admin123" />
+      </label>
+      <button class="primary-btn full" type="submit">Entrar</button>
+      <div class="demo-logins">
+        <button type="button" data-demo="admin">Admin</button>
+        <button type="button" data-demo="seller1">Vendedor 1</button>
+        <button type="button" data-demo="seller2">Vendedor 2</button>
+      </div>
+      <small class="login-help">Demo: admin@importafacil.com / admin123</small>
+    </form>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
